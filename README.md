@@ -29,7 +29,7 @@ npm install
 npm run dev                                  # the app, on http://localhost:5173
 ```
 
-In development, the API creates and updates its database when it starts. To use a different PostgreSQL server, set `ConnectionStrings__Default`.
+The API creates and updates its database when it starts. To use a different PostgreSQL server, set `ConnectionStrings__Default`.
 
 ## Test it
 
@@ -42,6 +42,10 @@ npm run build
 ```
 
 The API tests run against real PostgreSQL. Each one creates its own database from the migrations and drops it afterwards. Set `MEETPLANNER_TEST_DB` to use another server.
+
+## Deploy it
+
+[DEPLOY.md](DEPLOY.md) covers hosting on Fly.io and Neon. GitHub Actions runs every test and tries the Docker image on each pull request.
 
 ## How it is organized
 

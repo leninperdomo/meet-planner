@@ -1,13 +1,18 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace MeetPlanner.Api.Data;
 
-public class PlannerDb(DbContextOptions<PlannerDb> options, IHttpContextAccessor http) : IdentityUserContext<AppUser>(options)
+public class PlannerDb(DbContextOptions<PlannerDb> options, IHttpContextAccessor http) 
+    : IdentityUserContext<AppUser>(options), IDataProtectionKeyContext
 {
     public DbSet<TrainingSet> Sets => Set<TrainingSet>();
     public DbSet<Meet> Meets => Set<Meet>();
+
+    /// <summary>The keys that protect sign-in cookies. Kept here so a restart does not sign everyone out.</summary>
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     private string CurrentUserId => http.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
 
