@@ -1,0 +1,11 @@
+bin/
+obj/
+node_modules/
+dist/
+.vs/
+.env
+*.user
+TestResults/
+dev.ps1
+.pgdata/
+.pg.log

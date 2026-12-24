@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MeetPlanner.Api/MeetPlanner.Api.csproj" />
+    <Project Path="src/MeetPlanner.Core/MeetPlanner.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MeetPlanner.Api.Tests/MeetPlanner.Api.Tests.csproj" />
+    <Project Path="tests/MeetPlanner.Core.Tests/MeetPlanner.Core.Tests.csproj" />
+  </Folder>
+</Solution>
