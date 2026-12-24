@@ -1,0 +1,10 @@
+.git
+.github
+.pgdata
+.pg.log
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.env*
+tests

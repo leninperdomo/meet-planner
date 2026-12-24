@@ -1,0 +1,27 @@
+# App names are shared by everyone on Fly.io, so change this one if it is taken.
+app = "meet-planner-lp"
+# Close to the Neon database in AWS US East (N. Virginia).
+primary_region = "iad"
+
+[env]
+  # Fly.io's proxy always sets this header itself, so visitors cannot fake it.
+  ClientIpHeader = "Fly-Client-IP"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Stay awake, so nobody waits for the demo to start.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
